@@ -20,7 +20,7 @@
         0.4419 88.22%, 0.554 91.48%,
         0.6835 94.51%, 0.8316 97.34%, 1 100%
     );
-    --bg-color: #171717;
+    --bg-color: #0f0f0f;
     --nav-text-color: #a5b4ff;
     --text-color: #e0e0e0;
     --h1-color: #ffffff;
@@ -33,7 +33,7 @@
     --subtitle-color: #888888;
     --meta-color: #666666;
     --bullet-color: #ffffff;
-    
+
     /* Tags */
     --tag-bg-start: #2a2a2a;
     --tag-bg-end: #1a1a1a;
@@ -43,7 +43,7 @@
     --tag-hover-bg-end: #2a2a2a;
     --tag-hover-border: #f1efea;
     --tag-hover-shadow: rgba(255, 165, 0, 0.3);
-    
+
     /* Links */
     --link-hover-color: #8899ff;
 
@@ -68,7 +68,7 @@ html[data-theme="light"] {
     --subtitle-color: #555555;
     --meta-color: #777777;
     --bullet-color: #ff6b00;
-    
+
     /* Tags */
     --tag-bg-start: #eaeaea;
     --tag-bg-end: #dfdfdf;
@@ -874,11 +874,11 @@ img.threshold-hover.processed {
     margin-bottom: 1.5rem;
     white-space: normal;
     overflow-wrap: break-word;
-    
+
     a {
         color: var(--meta-color);
         text-decoration: underline;
-        
+
         &:hover {
             color: var(--h1-color);
         }

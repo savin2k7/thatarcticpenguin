@@ -33,12 +33,12 @@
 
     <div class="garden-grid" aria-live="polite">
         {% for item in garden.items %}
-        {% set threshold_image = item.image | replace(from=".jpg", to=".png") %}
-        <img src="{{ get_url(path="garden/thresholded/" ~ threshold_image) }}"
-             data-src="{{ get_url(path=item.image) }}"
-             data-threshold-src="{{ get_url(path="garden/thresholded/" ~ threshold_image) }}"
+        {% set image_name = item.image | replace(from=".jpg", to="") %}
+        <img src="{{ get_url(path="garden/optimized/" ~ image_name ~ "-threshold.webp") }}"
+             data-src="{{ get_url(path="garden/optimized/" ~ image_name ~ ".webp") }}"
+             data-threshold-src="{{ get_url(path="garden/optimized/" ~ image_name ~ "-threshold.webp") }}"
              width="220" height="350"
-             loading="lazy"
+             loading="eager"
              data-threshold="{{ item.threshold }}"
              data-category="{{ item.category }}"
              {% if item.score is defined %}data-score="{{ item.score }}"{% endif %}
