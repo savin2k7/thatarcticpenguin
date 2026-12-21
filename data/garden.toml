@@ -118,6 +118,18 @@ threshold = 80
 score = 7.0
 
 [[items]]
+title = "Dune: Part One"
+category = "movies"
+threshold = 60
+score = 8.7
+
+[[items]]
+title = "Dune: Part Two"
+category = "movies"
+threshold = 180
+score = 8.2
+
+[[items]]
 title = "Dune: Part Three"
 category = "movies"
 threshold = 180
@@ -128,3 +140,9 @@ title = "Avengers Doomsday"
 category = "movies"
 threshold = 60
 score = 5.5
+
+[[items]]
+title = "You Can See Everything"
+category = "movies"
+threshold = 130
+score = 8.5
