@@ -1,1 +1,12 @@
 /public
+/.garden-cache
+/data/garden.generated.toml
+/static/garden/optimized/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log

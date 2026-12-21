@@ -11,6 +11,7 @@ image = "projecthailmary.jpg"
 category = "movies"
 threshold = 120
 score = 9.6
+note = "👎👎👎"
 
 [[items]]
 title = "Avatar: The Way of Water Banner"
@@ -115,3 +116,15 @@ image = "bluelock.jpg"
 category = "anime"
 threshold = 80
 score = 7.0
+
+[[items]]
+title = "Dune: Part Three"
+category = "movies"
+threshold = 180
+score = 8.5
+
+[[items]]
+title = "Avengers Doomsday"
+category = "movies"
+threshold = 60
+score = 5.5

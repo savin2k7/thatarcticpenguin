@@ -18,7 +18,31 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Ensure garden cache directory
+        run: mkdir -p .garden-cache
+
+      - name: Cache garden posters
+        uses: actions/cache@v4
+        with:
+          path: .garden-cache
+          key: garden-posters-${{ hashFiles('data/garden.toml') }}
+          restore-keys: |
+            garden-posters-
+
+      - name: Build garden assets
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+        run: |
+          python3 -m pip install --quiet pillow requests
+          python3 scripts/build_garden.py
+
       - name: Build Zola site and upload artifact
         uses: getzola/github-pages@v1
         with:

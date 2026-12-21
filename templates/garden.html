@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-{% set garden = load_data(path="data/garden.toml") %}
+{% set garden = load_data(path="data/garden.generated.toml") %}
 {% set categories = ["all", "anime", "tv", "movies", "books", "games"] %}
 <div class="container">
     <h1 class="garden-title">The Garden</h1>
