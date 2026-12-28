@@ -9,7 +9,10 @@
 {% block content %}
 <div class="container not-found-container">
     <h1 class="not-found-title">404</h1>
-    <img src="{{ get_url(path='404-penguin.png') }}" alt="Sad Penguin" class="not-found-image">
+    <picture>
+        <source srcset="{{ get_url(path='404-penguin.webp') }}" type="image/webp">
+        <img src="{{ get_url(path='404-penguin.png') }}" alt="Sad Penguin" class="not-found-image" width="540" height="540" decoding="async">
+    </picture>
     <p class="not-found-subtitle">I couldn't find the page you're looking for. You can't be that lost.</p>
     <div class="not-found-actions">
         <a href="{{ get_url(path='/') }}" class="button-secondary not-found-link">&gt; Return Home</a>

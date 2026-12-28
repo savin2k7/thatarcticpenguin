@@ -9,26 +9,25 @@
     <title>{% if page.title %}{{ page.title }}{% else %}Blog{% endif %}</title>
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            if (savedTheme === 'dark') {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
+            const savedTheme = localStorage.getItem('theme');
+            const systemTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : systemTheme;
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.classList.toggle('dark', theme === 'dark');
         })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Geist:ital,wght@0,100..900;1,100..900&family=Lilita+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Lilita+One&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ get_url(path='bloginnerstyle.css') }}">
     <link rel="stylesheet" href="{{ get_url(path='search.css') }}">
-    <script src="{{ get_url(path="js/theme.js") }}"></script>
+    <script src="{{ get_url(path="js/theme.js") }}" defer></script>
     <script>
+        window.SEARCH_SCRIPT_URL = "{{ get_url(path="js/search.js") ~ "?v=20261228-1" }}";
         window.SEARCH_ELASTICLUNR_URL = "{{ get_url(path="elasticlunr.min.js") }}";
         window.SEARCH_INDEX_URL = "{{ get_url(path="search_index.en.js") }}";
     </script>
-    <script src="{{ get_url(path="js/search.js") ~ "?v=20261004-2" }}" defer></script>
+    <script src="{{ get_url(path="js/navigation.js") }}" defer></script>
 </head>
 <body>
     <nav>
@@ -58,7 +57,7 @@
                     </g>
                 </svg>
             </button>
-            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+            <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu-overlay">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line class="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line class="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -69,7 +68,6 @@
     </nav>
 
     <div class="container">
-        <a href="{{ get_url(path='blog/') }}" class="back-link">Back</a>
         <article>
             {% block content %} {% endblock content %}
         </article>
@@ -82,37 +80,9 @@
         <button class="search-trigger" type="button" aria-label="Search" title="Search (Ctrl+K)">⌕</button>
     </div>
 
-    <footer class="site-footer" aria-label="Site footer">
-
-        <div class="site-footer-amrita" aria-label="amrita.town navigation">
-            <a href="https://amrita.town" rel="noopener">amrita.town</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://amrita.town/prev" rel="noopener">← prev</a>
-            <a href="https://amrita.town/random" rel="noopener" aria-label="Random site">⚄ random</a>
-            <a href="https://amrita.town/next" rel="noopener">next →</a>
-        </div>
-    </footer>
-    <style>
-        .site-footer { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.65rem; margin:4rem auto 1.2rem; color:var(--meta-color); font-family:'JetBrains Mono',monospace; font-size:.68rem; line-height:1; opacity:.78; position:relative; z-index:5; }
-        .site-footer a { color:inherit; text-decoration:none; }
-        .site-footer a:hover { color:var(--h1-color); opacity:1; }
-        .site-footer-amrita { display:flex; align-items:center; justify-content:center; gap:.85rem; }
-        .site-footer span { opacity:.45; }
-
-        @media (max-width:768px) { .site-footer { margin-top:3rem; margin-bottom:.8rem; gap:.55rem; font-size:.62rem; } .site-footer-amrita { gap:.7rem; } }
-    </style>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const menuBtn = document.getElementById('mobile-menu-btn');
-            const menu = document.getElementById('mobile-menu-overlay');
-            if (menuBtn && menu) {
-                menuBtn.addEventListener('click', function () {
-                    menuBtn.classList.toggle('open');
-                    menu.classList.toggle('open');
-                });
-            }
-
             document.querySelectorAll('.content pre').forEach(function (pre) {
                 pre.style.position = 'relative';
                 if (pre.querySelector('.copy-btn')) return;

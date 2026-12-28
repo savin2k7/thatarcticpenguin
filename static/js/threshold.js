@@ -15,14 +15,14 @@ function setupThresholdImages() {
         grid.insertBefore(wrapper, img);
         wrapper.appendChild(img);
         img.classList.add('processed');
-        img.loading = 'eager';
+        img.loading = 'lazy';
         img.decoding = 'async';
 
         const original = document.createElement('img');
         original.className = 'original-hover';
         original.alt = '';
         original.src = img.dataset.src;
-        original.loading = 'eager';
+        original.loading = 'lazy';
         original.decoding = 'async';
         original.fetchPriority = 'low';
         original.dataset.cached = 'true';

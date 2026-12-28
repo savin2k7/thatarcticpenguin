@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% block extra_head %}<script src="{{ get_url(path="js/threshold.js") }}" defer></script>{% endblock extra_head %}
+
 {% block content %}
 {% set garden = load_data(path="data/garden.generated.toml") %}
 {% set categories = ["all", "anime", "tv", "movies", "books", "games"] %}
@@ -38,7 +40,8 @@
              data-src="{{ get_url(path="garden/optimized/" ~ image_name ~ ".webp") }}"
              data-threshold-src="{{ get_url(path="garden/optimized/" ~ image_name ~ "-threshold.webp") }}"
              width="220" height="350"
-             loading="eager"
+             loading="lazy"
+             decoding="async"
              data-threshold="{{ item.threshold }}"
              data-category="{{ item.category }}"
              {% if item.score is defined %}data-score="{{ item.score }}"{% endif %}

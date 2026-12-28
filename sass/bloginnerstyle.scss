@@ -8,7 +8,6 @@
     view-transition-name: root;
 
     /* View transition variables */
-    --mask-gif: url('https://media.tenor.com/cyORI7kwShQAAAAi/shigure-ui-dance.gif');
     --mask-gif-dance: url('/shigure-ui-dance.gif');
     --mask-gif-bad-apple: url('/bad-apple-mask-full.gif');
     --expo-in: linear(
@@ -488,7 +487,7 @@ h2, h3, h4 {
     color: #50fa7b;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .desktop-links {
         display: none !important;
     }
@@ -771,5 +770,71 @@ html[data-theme="dark"]::view-transition-old(root) {
 
     .post-toc summary {
         pointer-events: none;
+    }
+}
+
+
+.post-guestbook-invite {
+    max-width: 900px;
+    margin: 2rem auto 0;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.post-guestbook-invite a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+@media (min-width: 769px) and (max-width: 1099px) {
+    body {
+        padding-right: 1.5rem;
+        padding-left: 1.5rem;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 960px;
+    }
+
+    .post-layout {
+        grid-template-columns: minmax(150px, 190px) minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .post-toc {
+        position: sticky;
+        top: 5.5rem;
+        min-width: 0;
+    }
+
+    .content {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .content pre {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .post-guestbook-invite {
+        margin-top: 1.5rem;
+    }
+
+    .content img,
+    .content video,
+    .content iframe {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .content pre {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 }

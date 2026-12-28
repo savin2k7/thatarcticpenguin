@@ -1,9 +1,15 @@
 {% extends "base.html" %}
 
+{% block extra_head %}<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css" rel="stylesheet">{% endblock extra_head %}
+
 {% block content %}
+    <canvas id="snow" aria-hidden="true"></canvas>
     <div class="profile-container">
         <div class="profile-pic">
-            <img src="{{ get_url(path='penguin.png') }}" alt="Penguin Profile Picture">
+            <picture>
+                <source srcset="{{ get_url(path='penguin.webp') }}" type="image/webp">
+                <img src="{{ get_url(path='penguin.png') }}" alt="Penguin Profile Picture" width="500" height="500" fetchpriority="high" decoding="async">
+            </picture>
         </div>
         <nav class="socials">
             <a href="{{ get_url(path='blog/') }}" aria-label="Blog">
@@ -30,8 +36,7 @@
         </nav>
     </div>
 
-    <img src="{{ get_url(path='banner.png') }}" class="homepage-banner banner-light" alt="Penguin Banner">
-    <img src="{{ get_url(path='dark_banner.png') }}" class="homepage-banner banner-dark" alt="Penguin Banner">
+    <div class="homepage-banner" role="img" aria-label="Penguin Banner"></div>
 
     <div class="homepage-copy">
         <h1 class="homepage-title">That Arctic Penguin</h1>
@@ -100,7 +105,14 @@
             border: 2px solid var(--card-border);
         }
 
+        .profile-pic picture {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
         .profile-pic img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -159,15 +171,14 @@
             height: auto;
             pointer-events: none;
             z-index: 5;
+            aspect-ratio: 579 / 150;
+            background-image: image-set(url("/banner.webp") type("image/webp"), url("/banner.png") type("image/png"));
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
         }
 
-        html[data-theme="light"] .banner-dark {
-            display: none !important;
-        }
-
-        html[data-theme="dark"] .banner-light,
-        html:not([data-theme="light"]) .banner-light {
-            display: none !important;
+        html[data-theme="dark"] .homepage-banner {
+            background-image: image-set(url("/dark_banner.webp") type("image/webp"), url("/dark_banner.png") type("image/png"));
         }
 
         .homepage-copy {
@@ -356,6 +367,7 @@
     </style>
 
 
+<script src="{{ get_url(path="js/snow.js") }}" defer></script>
 <script>
 (function () {
     const portrait = document.querySelector('.profile-pic');

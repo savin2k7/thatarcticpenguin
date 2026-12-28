@@ -74,11 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // The GIF-mask transition belongs to the blog; everywhere else switches instantly.
     const maskEnabled = !!document.startViewTransition && location.pathname.indexOf('/blog') === 0;
 
-    if (maskEnabled && !reduceMotion) {
-        preloadMask('dark');
-        preloadMask('light');
-    }
-
     let transitionInProgress = false;
 
     toggleBtn.addEventListener('click', () => {

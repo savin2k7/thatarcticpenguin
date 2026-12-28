@@ -28,8 +28,7 @@
 
             const url = window.SEARCH_INDEX_URL || '/search_index.en.js';
             const response = await fetch(url, {
-                credentials: 'same-origin',
-                cache: 'no-store'
+                credentials: 'same-origin'
             });
             if (!response.ok) {
                 throw new Error(`Search index request failed: ${response.status}`);
